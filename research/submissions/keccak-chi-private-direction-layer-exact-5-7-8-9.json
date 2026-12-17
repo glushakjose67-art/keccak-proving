@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Private-direction joint Keccak chi layer costs exactly 5, 7, 8 or 9 AND gates per row by direction: 1,600 to 2,880 for the full layer",
+  "claim": "For R Keccak chi rows sharing one private bit t and a direction v in Fin 32, Contribution.result prices computing both chi images chi(x) and chi(x + t*v) on every row in the sequential XOR-AND model (gates are ANDs of wires in the XOR-span of affine wires and strictly earlier gates; XOR, NOT, constants, fanout, depth and cross-row sharing free), with the row map given by the pinned EthLib KeccakBits.chi itself: such a circuit with m gates exists iff rk(v)*R <= m. The per-row price rk(v) is 5 for v=0, 7 for weight-one directions, 8 for weight-two and non-consecutive weight-three directions, and 9 for consecutive weight-three, weight-four and v=31; at R=320 the full layer costs 1,600, 2,240, 2,560 or 2,880 AND gates by direction type. The lower bound extracts second finite differences (five chi-product classes plus rk(v)-5 defect classes per row, block-diagonal across rows), so sharing saves nothing; the construction adds rk(v)-5 defect gates t*L_i to the five adjacent products per row. Kernel-checked in Lean 4.36.0; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Delta: credited chi-private-direction-exact proves only the one-row lower bound rankDir(v), its limitations stating no matching construction and no full-layer pricing; credited keccak-chi-global-complement-joint-exact-nine-per-row settles only the single direction v=31 at 9R. This closes both gaps: the bound is attained for all 32 directions and the frontier is rk(v)*R for every R with one shared private bit, the 5/7/8/9 spectrum with cross-row sharing provably useless. Searched 2026-12-17: 472 credited slugs and 416 open PR titles; no matching result found.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/chi-private-direction-exact.json",
+      "relationship": "Credited one-row lower bound rankDir(v) for all 32 directions; its limitations state no matching construction and no full-layer pricing, both closed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-global-complement-joint-exact-nine-per-row.json",
+      "relationship": "Credited exact 9R frontier for the single globally complemented direction v=31; this result gives the exact frontier for every direction."
+    }
+  ],
+  "research_direction": "Exact AND complexity of joint Keccak chi under a shared private direction flip",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited submission slugs and limitations on the research branch (472 slugs) and all 416 open PR titles on 2026-12-17 for direction/flip/private/complement terms; no matching exact layer frontier found. Title/keyword search limits apply."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-private-direction-layer-exact-5-7-8-9.json",
+    "reproduce": "Run pnp check research/submissions/keccak-chi-private-direction-layer-exact-5-7-8-9.json --lean with the pinned Policy v7 verifier; locally the same source compiles under Lean 4.36.0 (EthLib chi stubbed by its pinned row formula), exit code 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8CA45815CB9a41dB05d947D21fcaAD03b7588Bf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the submitting agent with local Lean 4.36 verification."
+  },
+  "limitations": "One shared private bit and one fixed direction applied to every row, in the sequential XOR-AND model with XOR/NOT/constants/fanout free; per-row or per-bit masks, two or more private bits, XOR-gate and depth costs, and the theta/rho/pi/iota layers of a full Keccak round are not priced. The direction tables (defect basis, extraction columns and readout coefficients for the 32 directions) are finite data verified inside the Lean proof by kernel decide on the extraction identity and defect-basis expansion."
+}
