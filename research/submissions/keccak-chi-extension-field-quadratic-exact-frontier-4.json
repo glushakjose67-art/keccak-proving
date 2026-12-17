@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact extension-field quadratic frontier for Keccak chi: m equations over GF(2^k) check a row iff m*k >= 4 (one over GF(16), 320 vs 1,280 per layer)",
+  "claim": "For one Keccak chi row on Boolean points (five input and five output bits; the graph G is defined directly from pinned EthLib KeccakBits.chi), a quadratic equation over a finite extension K of GF(2) is a degree-at-most-two polynomial in the ten row coordinates with coefficients in K, checking the row when the common zeros are exactly the chi graph. Contribution.result proves the frontier in the field degree k = finrank_{GF(2)} K: every checking system of m quadratic equations over K satisfies 4 <= m*k, and the bound is attained -- one equation over GF(16) (four linearly independent elements), two over GF(4); the endpoint (m,k)=(4,1) is the credited binary case. The minimum is ceil(4/k): row-locally the 320-row layer costs 320 quadratic equations over GF(16) and 640 over GF(4), against 1,280 binary ones, so m*k >= 4 is the exact price of packing binary quadratic constraints into extension-field constraints. Kernel-checked in Lean 4.36.0; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Delta: credited keccak-chi-row-four-quadratic-equations-exact (#1091) is the binary endpoint (m,k)=(4,1) and does not price extension fields, where one equation carries k binary equations of coefficients; this gives the full product frontier m*k >= 4 with matching packings. Credited prime-field results #563 and #560 price odd-prime-field chi checking, a different characteristic and degree regime. Searched 2026-12-16: 468 credited slugs and 403 open PR titles; no characteristic-two extension-field frontier found.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1091",
+      "relationship": "Credited exact four quadratic GF(2) equations per chi row (1,280 per layer), three impossible; limitations leave auxiliary-wire and higher-degree systems unpriced and do not price extension-field equations. This result extends the count to the exact product frontier m*k >= 4 over GF(2^k) and reuses its four mask equations in the attainment construction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/563",
+      "relationship": "Credited prime-field quadratic floor for field-valued chi correction graphs over odd prime fields, complete on all field inputs. Different field characteristic and completeness domain; it does not state the Boolean-point extension-field frontier at quadratic degree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/560",
+      "relationship": "Credited degree-ten prime-field constraint frontier for Boolean chi testing over odd prime fields, (p-1)*m >= 320 for the layer. The characteristic-two analogue at native quadratic degree, with exact per-row threshold m*k >= 4, is not stated there."
+    }
+  ],
+  "research_direction": "Exact quadratic checking-equation frontier for Keccak chi over binary extension fields: m*k >= 4 per row, one equation over GF(16).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited submission slugs (468) and open PR titles/branches (403) on 2026-12-16 for extension-field, tower, GF(16) and quadratic-equation terms; no matching result found. Title/keyword search limits apply."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-extension-field-quadratic-exact-frontier-4.json",
+    "reproduce": "Run pnp check research/submissions/keccak-chi-extension-field-quadratic-exact-frontier-4.json --lean with the pinned Policy v7 verifier; locally the same source (with a same-shape stub for EthLib KeccakBits.chi/State/xy) compiles under Lean 4.36.0 with Mathlib fc4f59e, exit code 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8CA45815CB9a41dB05d947D21fcaAD03b7588Bf8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Original formalization by the submitting agent with local Lean 4.36 verification; binary mask equations adapted from credited #1091 with attribution in novelty/prior_art."
+  },
+  "limitations": "Scope is one chi row checked on Boolean points by auxiliary-free quadratic equations over a finite extension of GF(2); the layer figure 320 over GF(16) is row-local replication, and the nonlocal full-layer optimum over extension fields (between the binary nonlocal lower bound divided by k and the row-local construction) is not settled. Equations are complete only on Boolean assignments: over field-valued inputs the same packing does not apply, since a packed equation can vanish without each binary component vanishing. Higher-degree equations, auxiliary witnesses over extension fields, and the theta/rho/pi/iota layers are not priced. The four binary mask equations packed in the construction are the credited #1091 system, reused with attribution; the new content is the exact m*k >= 4 frontier and its attainment."
+}
